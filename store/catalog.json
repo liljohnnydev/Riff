@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "packages": [
+    {
+      "name": "riff-math",
+      "repository": "liljohnnydev/riff-math",
+      "commit": "aa6fd7553301c79ed942e212dc292d06b6e8cad6",
+      "description": "Integer minimum, maximum and clamp helpers.",
+      "license": "MIT",
+      "riff": "0.1"
+    }
+  ]
+}

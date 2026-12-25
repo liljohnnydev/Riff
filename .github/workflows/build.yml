@@ -1,0 +1,27 @@
+name: Build Riff
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test
+      - run: cargo build --release
+      - run: cargo run -- check examples/hello.riff
+      - if: runner.os == 'Linux'
+        run: cargo run -- run examples/hello.riff
+      - if: runner.os == 'Linux'
+        run: python3 tests/native_smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: riff-${{ runner.os }}
+          path: |
+            target/release/riff
+            target/release/riff.exe
+          if-no-files-found: error

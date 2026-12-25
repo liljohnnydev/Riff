@@ -1,0 +1,13 @@
+fn twice(value: int) -> int {
+    return value * 2
+}
+
+task main {
+    say "Hello from Riff"
+    count := 0
+    while count < 5 {
+        say twice(count)
+        count = count + 1
+    }
+    guard count == 5
+}

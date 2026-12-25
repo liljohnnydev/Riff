@@ -1,0 +1,6 @@
+/target/
+/.riff/
+*.exe
+*.pdb
+/dist/
+/riff-output.txt

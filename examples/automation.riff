@@ -1,0 +1,6 @@
+task main {
+    write("riff-output.txt", "Created by Riff\n")
+    guard exists("riff-output.txt")
+    say "File created"
+    say env("USERNAME")
+}

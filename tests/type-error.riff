@@ -1,0 +1,4 @@
+task main {
+    count := 12
+    count = "twelve"
+}

@@ -1,0 +1,3 @@
+task main {
+    serve(8080, "Hello from a native Riff server!")
+}

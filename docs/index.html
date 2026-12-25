@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riff — small language, native programs</title>
+<style>
+:root{color-scheme:dark;--bg:#111615;--ink:#eef3ec;--muted:#a8b7ac;--accent:#c5ed85}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}main,nav,footer{max-width:1080px;margin:auto;padding:28px}nav{display:flex;justify-content:space-between;border-bottom:1px solid #344039}nav strong{font-size:28px;letter-spacing:-1px}a{color:inherit;text-underline-offset:5px}nav a{margin-left:24px}header{padding:65px 0 45px;max-width:840px}small,.muted{color:var(--muted)}h1{font-size:clamp(44px,7vw,80px);letter-spacing:-4px;line-height:1.04;margin:20px 0}h2{font-size:30px;letter-spacing:-1px}h3{margin:0}p{max-width:680px}pre{overflow:auto;background:#1b2420;border:1px solid #344039;padding:24px;border-radius:8px;font-size:14px;line-height:1.8}code{font-family:Consolas,monospace}.button{display:inline-block;background:var(--accent);color:#15200b;padding:12px 20px;border-radius:5px;text-decoration:none;font-weight:650;margin:16px 16px 0 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}.section{border-top:1px solid #344039;padding:32px 0;margin-top:30px}.package{padding:24px;border:1px solid #344039;border-radius:8px}.tag{color:var(--accent);font:12px Consolas,monospace}.package pre{font-size:12px;padding:14px}input{width:100%;padding:14px;background:#1b2420;color:var(--ink);border:1px solid #526356;border-radius:5px;margin:12px 0 24px;font:inherit}footer{color:var(--muted);border-top:1px solid #344039;font-size:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}nav a{margin-left:12px}h1{letter-spacing:-2px}}
+</style>
+<nav><strong>riff.</strong><div><a href="#language">Language</a><a href="#store">Store</a><a href="https://github.com/liljohnnydev/Riff">GitHub ↗</a></div></nav>
+<main><header><small>WINDOWS FIRST · EXPERIMENTAL 0.1</small><h1>Small language.<br>Native programs.</h1><p class="muted">A compact language for automation and local services. Explicit types where they help, readable diagnostics when something goes wrong, and GitHub libraries pinned to a revision.</p><a class="button" href="https://github.com/liljohnnydev/Riff/releases/latest">Download for Windows</a><a href="https://github.com/liljohnnydev/Riff#start-on-windows">Get started →</a></header>
+<div class="grid" id="language"><div><h2>A small starting point.</h2><p>Functions, inferred variables, conditions, loops and runtime guards. Riff emits C and builds a native executable through GCC.</p><p class="muted">The compiler has no third-party Rust dependencies. This first release is intentionally small: it does not yet include arrays, records, concurrency or formal proof checking.</p></div><pre><code>fn twice(value: int) -> int {
+    return value * 2
+}
+
+task main {
+    count := twice(21)
+    guard count == 42
+    say count
+}</code></pre></div>
+<section class="section"><h2>Errors with a path forward.</h2><pre><code>14:32:08.417 UTC · error R100
+main.riff:3:5
+
+3 |     count = "twelve"
+        ^
+
+Assignment does not match a declared variable.
+Declare the variable first and keep its type consistent.</code></pre><p class="muted">Use <code>riff check main.riff --json</code> for structured diagnostics in editors and coding agents. Runtime guards check conditions while the program runs; they are not mathematical proofs.</p></section>
+<section class="section" id="store"><h2>The library store.</h2><p class="muted">Source libraries from GitHub. Exact revisions. No package installation scripts.</p><label for="search">Find a library</label><input id="search" type="search" placeholder="Search by name or purpose" autocomplete="off">
+<article class="package" id="math"><span class="tag">MIT · RIFF 0.1 · FIRST-PARTY</span><h3>riff-math</h3><p>Integer minimum, maximum and clamp helpers.</p><pre><code>riff add liljohnnydev/riff-math aa6fd7553301c79ed942e212dc292d06b6e8cad6</code></pre><a href="https://github.com/liljohnnydev/riff-math">View source ↗</a></article><p id="empty" hidden>No matching libraries yet.</p><p class="muted">Review library source before using it. Packages have the same capabilities as your program. <a href="https://github.com/liljohnnydev/Riff/issues/new">Propose a library</a>.</p></section>
+<section class="section"><h2>Built in the open.</h2><p>Riff is an early language implementation, not a production replacement for Rust or C. The specification, tests and roadmap are public.</p><a href="https://github.com/liljohnnydev/Riff/blob/main/docs/language.md">Language reference →</a> &nbsp; <a href="https://github.com/liljohnnydev/Riff/blob/main/docs/roadmap.md">Roadmap →</a></section></main>
+<footer>Riff · MIT licensed · Created by liljohnnydev</footer>
+<script>const search=document.querySelector('#search');search.addEventListener('input',()=>{const show=('riff-math integer minimum maximum clamp helpers').includes(search.value.trim().toLowerCase());document.querySelector('#math').hidden=!show;document.querySelector('#empty').hidden=show;});</script>
+</html>
